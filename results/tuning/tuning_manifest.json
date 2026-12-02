@@ -1,0 +1,422 @@
+{
+  "purpose": "Development-only two-stage hyperparameter tuning; NOT final 30-run comparison",
+  "data_file": "data/cities.csv",
+  "dataset_sha256": "d79d9184e7cac9cd7191fef4b3675b6685a15a1d252cc126a94a1d9df705ea66",
+  "objective": "src.tsp.tour_length, Euclidean closed tour, fixed first city",
+  "subset_rule": "first N records; N in (30, 50)",
+  "sizes": [
+    30,
+    50
+  ],
+  "evaluations_per_run": 12000,
+  "algorithm_candidate_counts": {
+    "SA": 15,
+    "GA": 23
+  },
+  "screening_runs_per_configuration_and_size": 3,
+  "confirmation_runs_per_configuration_and_size": 8,
+  "screening_seed_base": 320260001,
+  "confirmation_seed_base": 920260001,
+  "seed_rule": "seed_base + 1000 * city_count + 1-based run number",
+  "shortlist_size": 3,
+  "shortlists": {
+    "SA": [
+      "SA_T30_end_0p005",
+      "SA_T30",
+      "SA_end_0p005",
+      "SA_baseline"
+    ],
+    "GA": [
+      "GA_pop40_tourn5_mut0p65",
+      "GA_pop40_mut0p50",
+      "GA_pop60_tourn5_mut0p75",
+      "GA_baseline"
+    ]
+  },
+  "selection_criterion": "Across the two tuning problem sizes, choose the lowest average mean route length / same-algorithm same-stage baseline mean; use mean route quality as primary criterion and evaluate std/runtime separately",
+  "baseline_configs": {
+    "SA": {
+      "max_evaluations": 12000,
+      "initial_temperature": 80.0,
+      "final_temperature": 0.05,
+      "neighbourhood": "2opt",
+      "trace_interval": 100
+    },
+    "GA": {
+      "max_evaluations": 12000,
+      "population_size": 100,
+      "tournament_size": 3,
+      "elite_count": 2,
+      "crossover_rate": 0.9,
+      "mutation_rate": 0.25,
+      "mutation_operator": "inversion",
+      "trace_interval": 100
+    }
+  },
+  "selected": {
+    "SA": {
+      "config_id": "SA_baseline",
+      "max_evaluations": 12000,
+      "initial_temperature": 80.0,
+      "final_temperature": 0.05,
+      "neighbourhood": "2opt",
+      "trace_interval": 100
+    },
+    "GA": {
+      "config_id": "GA_pop40_tourn5_mut0p65",
+      "max_evaluations": 12000,
+      "population_size": 40,
+      "tournament_size": 5,
+      "elite_count": 2,
+      "crossover_rate": 0.9,
+      "mutation_rate": 0.65,
+      "mutation_operator": "inversion",
+      "trace_interval": 100
+    }
+  },
+  "candidate_configs": {
+    "SA": {
+      "SA_baseline": {
+        "max_evaluations": 12000,
+        "initial_temperature": 80.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T10": {
+        "max_evaluations": 12000,
+        "initial_temperature": 10.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T30": {
+        "max_evaluations": 12000,
+        "initial_temperature": 30.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T160": {
+        "max_evaluations": 12000,
+        "initial_temperature": 160.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_end_0p005": {
+        "max_evaluations": 12000,
+        "initial_temperature": 80.0,
+        "final_temperature": 0.005,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_end_0p5": {
+        "max_evaluations": 12000,
+        "initial_temperature": 80.0,
+        "final_temperature": 0.5,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T10_end_0p005": {
+        "max_evaluations": 12000,
+        "initial_temperature": 10.0,
+        "final_temperature": 0.005,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T30_end_0p005": {
+        "max_evaluations": 12000,
+        "initial_temperature": 30.0,
+        "final_temperature": 0.005,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T30_end_0p5": {
+        "max_evaluations": 12000,
+        "initial_temperature": 30.0,
+        "final_temperature": 0.5,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T160_end_0p5": {
+        "max_evaluations": 12000,
+        "initial_temperature": 160.0,
+        "final_temperature": 0.5,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_swap_baseline": {
+        "max_evaluations": 12000,
+        "initial_temperature": 80.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "swap",
+        "trace_interval": 100
+      },
+      "SA_swap_T30": {
+        "max_evaluations": 12000,
+        "initial_temperature": 30.0,
+        "final_temperature": 0.05,
+        "neighbourhood": "swap",
+        "trace_interval": 100
+      },
+      "SA_T5_end_0p002": {
+        "max_evaluations": 12000,
+        "initial_temperature": 5.0,
+        "final_temperature": 0.002,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T50_end_0p001": {
+        "max_evaluations": 12000,
+        "initial_temperature": 50.0,
+        "final_temperature": 0.001,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      },
+      "SA_T15_end_0p005": {
+        "max_evaluations": 12000,
+        "initial_temperature": 15.0,
+        "final_temperature": 0.005,
+        "neighbourhood": "2opt",
+        "trace_interval": 100
+      }
+    },
+    "GA": {
+      "GA_baseline": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop40": {
+        "max_evaluations": 12000,
+        "population_size": 40,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop60": {
+        "max_evaluations": 12000,
+        "population_size": 60,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop160": {
+        "max_evaluations": 12000,
+        "population_size": 160,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_tourn2": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 2,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_tourn5": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 5,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_mut0p10": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.1,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_mut0p50": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.5,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_mut0p75": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.75,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_mut0p90": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.9,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_cross0p70": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.7,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_cross1p0": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 1.0,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_elite0": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 0,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_elite5": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 5,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_swap": {
+        "max_evaluations": 12000,
+        "population_size": 100,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.25,
+        "mutation_operator": "swap",
+        "trace_interval": 100
+      },
+      "GA_pop40_mut0p50": {
+        "max_evaluations": 12000,
+        "population_size": 40,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.5,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop40_mut0p85": {
+        "max_evaluations": 12000,
+        "population_size": 40,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.85,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop60_mut0p60": {
+        "max_evaluations": 12000,
+        "population_size": 60,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.6,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop60_tourn5_mut0p75": {
+        "max_evaluations": 12000,
+        "population_size": 60,
+        "tournament_size": 5,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.75,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop80_elite1_mut0p60": {
+        "max_evaluations": 12000,
+        "population_size": 80,
+        "tournament_size": 3,
+        "elite_count": 1,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.6,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop40_mut0p85_swap": {
+        "max_evaluations": 12000,
+        "population_size": 40,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.85,
+        "mutation_operator": "swap",
+        "trace_interval": 100
+      },
+      "GA_pop40_tourn5_mut0p65": {
+        "max_evaluations": 12000,
+        "population_size": 40,
+        "tournament_size": 5,
+        "elite_count": 2,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.65,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      },
+      "GA_pop60_mut0p9_cross1p0": {
+        "max_evaluations": 12000,
+        "population_size": 60,
+        "tournament_size": 3,
+        "elite_count": 2,
+        "crossover_rate": 1.0,
+        "mutation_rate": 0.9,
+        "mutation_operator": "inversion",
+        "trace_interval": 100
+      }
+    }
+  },
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "independence_caution": "Repeated trials are independent runs with distinct seeds; shared numeric seeds across configs control randomness but do not make GA and SA trajectories paired observations.",
+  "holdout_warning": "Both screening and confirmation are tuning data. For the final assessment comparison, use new disjoint seeds and 30 runs for each algorithm at city sizes 10,20,30,40,50. Do not report confirmation results as unbiased final algorithm performance."
+}

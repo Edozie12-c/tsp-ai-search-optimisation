@@ -1,0 +1,72 @@
+{
+  "purpose": "Independent held-out 30-run per-algorithm, per-size final comparison",
+  "processed_utc": "2026-12-02T12:17:25.259023+00:00",
+  "dataset": "data/cities.csv",
+  "dataset_sha256": "d79d9184e7cac9cd7191fef4b3675b6685a15a1d252cc126a94a1d9df705ea66",
+  "objective": "src.tsp.tour_length; closed symmetric Euclidean tour",
+  "subset_method": "First N original CSV records; N=10,20,30,40,50",
+  "fixed_start": "City_1, zero-based index 0",
+  "frozen_config_file": "results/tuning/selected_configs.json",
+  "frozen_config_sha256": "8b4c4d7866e11b9ed577b926a54f515e67e1f0874ac59a7add6ab0cc9c869809",
+  "configurations": {
+    "SA": {
+      "config_id": "SA_baseline",
+      "max_evaluations": 12000,
+      "initial_temperature": 80.0,
+      "final_temperature": 0.05,
+      "neighbourhood": "2opt",
+      "trace_interval": 100
+    },
+    "GA": {
+      "config_id": "GA_pop40_tourn5_mut0p65",
+      "max_evaluations": 12000,
+      "population_size": 40,
+      "tournament_size": 5,
+      "elite_count": 2,
+      "crossover_rate": 0.9,
+      "mutation_rate": 0.65,
+      "mutation_operator": "inversion",
+      "trace_interval": 100
+    }
+  },
+  "runs_per_algorithm_size": 30,
+  "sizes": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "evaluation_budget_per_run": 12000,
+  "final_seed_base": 760000000,
+  "ga_seed_offset": 2000000,
+  "seed_rule": "base + 1000 * N + run number + (0 for SA or 2000000 for GA)",
+  "order_randomization": "random.Random(seed_base + 3000000 + 1000*N + run_number).shuffle(['SA','GA'])",
+  "execution_order_tallies": {
+    "SA_first": 74,
+    "GA_first": 76
+  },
+  "total_runs": 300,
+  "total_evaluations": 3600000,
+  "convergence_record_count": 36300,
+  "primary_endpoint": "Best-so-far complete-tour length at 12000 objective evaluations",
+  "primary_test": "Independent Welch two-sided t tests per size, Holm family-wise correction across 5 tests",
+  "degenerate_case_handling": "Identical constant group outcomes: descriptive no difference (t=0, p=1, individual CI=[0,0]); test statistic otherwise undefined",
+  "sensitivity": "Mann-Whitney U test (unadjusted), Cliff's delta",
+  "confidence_intervals": "Individual, unadjusted Welch 95% CIs on (GA mean - SA mean)",
+  "exact_10_city_optimum": 290.3067737918128,
+  "exact_method": "Held-Karp dynamic programming, 10 cities only",
+  "python_version": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy_version": "2.3.5",
+  "scipy_version": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "limitations": [
+    "50-city optimum and 20-40 city optima are unknown",
+    "Equal fitness evaluation budgets do not imply equal runtimes",
+    "Runtime values are implementation- and environment-dependent",
+    "Only one coordinate dataset with nested first-N subsets was tested",
+    "No natural pairing exists between distinct stochastic algorithm runs",
+    "Tuning seeds (Step 4) are disjoint from final held-out seeds",
+    "95% individual CIs have no simultaneous multiplicity adjustment"
+  ]
+}

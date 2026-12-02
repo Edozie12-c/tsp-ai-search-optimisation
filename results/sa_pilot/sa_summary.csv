@@ -1,0 +1,2 @@
+city_count,runs,evaluations_per_run,best_distance,mean_best_distance,std_best_distance,median_best_distance,mean_runtime_seconds,std_runtime_seconds,mean_acceptance_rate,best_seed
+50,30,12000,571.6586123943706,593.5635546970811,16.044995144559493,587.7421850006815,0.20600749766670864,0.003029187766798168,0.14705392116009666,20311209

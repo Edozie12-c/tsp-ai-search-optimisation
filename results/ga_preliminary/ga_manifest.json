@@ -1,0 +1,30 @@
+{
+  "algorithm": "Genetic Algorithm",
+  "dataset": "data/cities.csv",
+  "dataset_sha256": "d79d9184e7cac9cd7191fef4b3675b6685a15a1d252cc126a94a1d9df705ea66",
+  "distance_function": "Euclidean; src.tsp.tour_length",
+  "subset_rule": "First N records in original CSV order",
+  "seed_rule": "seed_base + 1000 * city_count + run_number (1-based)",
+  "seed_base": 20261202,
+  "runs_per_size": 30,
+  "sizes": [
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "configuration": {
+    "max_evaluations": 12000,
+    "population_size": 100,
+    "tournament_size": 3,
+    "elite_count": 2,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.25,
+    "mutation_operator": "inversion",
+    "trace_interval": 100
+  },
+  "python_version": "3.13.5",
+  "fitness_budget_note": "One evaluation = one fresh call to src.tsp.tour_length. Elites carry their stored fitness without a new evaluation.",
+  "comparison_caveat": "Initial untuned GA experiments. Same city subsets and evaluation budget as SA, but wall-clock cost and starting populations may differ. These are not matched or paired random trajectories; do not claim final algorithm superiority before tuning."
+}

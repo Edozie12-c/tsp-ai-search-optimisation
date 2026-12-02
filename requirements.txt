@@ -1,0 +1,10 @@
+# Python 3.10+; reusable src/tsp.py uses only the standard library.
+# Notebook display / execution requirements:
+notebook>=7.0
+matplotlib>=3.7
+
+pandas>=2.1
+
+# Held-out inferential statistics and numerical checks (Step 5)
+numpy>=1.25
+scipy>=1.11

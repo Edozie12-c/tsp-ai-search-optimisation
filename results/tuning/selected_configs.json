@@ -1,0 +1,21 @@
+{
+  "SA": {
+    "config_id": "SA_baseline",
+    "max_evaluations": 12000,
+    "initial_temperature": 80.0,
+    "final_temperature": 0.05,
+    "neighbourhood": "2opt",
+    "trace_interval": 100
+  },
+  "GA": {
+    "config_id": "GA_pop40_tourn5_mut0p65",
+    "max_evaluations": 12000,
+    "population_size": 40,
+    "tournament_size": 5,
+    "elite_count": 2,
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.65,
+    "mutation_operator": "inversion",
+    "trace_interval": 100
+  }
+}
