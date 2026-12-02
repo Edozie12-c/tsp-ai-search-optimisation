@@ -11,12 +11,12 @@ import csv
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
+matplotlib.use("Agg")  # Configure noninteractive backend before pyplot.
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
 
-from src.tsp import load_cities
+from src.tsp import load_cities  # noqa: E402
 
 
 COLORS = {"SA": "C0", "GA": "C1"}
@@ -56,7 +56,7 @@ def make_figures(
             )
             ax.errorbar(
                 table.city_count, table.mean_route, yerr=table.std_route,
-                        marker="o", capsize=5, label=alg, color=COLORS[alg])
+                marker="o", capsize=5, label=alg, color=COLORS[alg])
         ax.set(
             xlabel="Number of cities",
             ylabel="Best route length (coordinate units)",
@@ -198,7 +198,8 @@ def make_figures(
                 title=f"Best observed 50-city {alg}: {best:.2f} units",
             )
             output = output_dir / f"final_best_route_{alg.lower()}_50.png"
-            _finish(output); created.append(output)
+            _finish(output)
+            created.append(output)
 
     return created
 

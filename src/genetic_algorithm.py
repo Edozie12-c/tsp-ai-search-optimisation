@@ -169,8 +169,8 @@ def order_crossover(
     width = n - 1
     left, right = sorted(rng.sample(range(width), 2))
     child: list[int | None] = [None] * width
-    child[left : right + 1] = a[left : right + 1]
-    used = set(a[left : right + 1])
+    child[left: right + 1] = a[left: right + 1]
+    used = set(a[left: right + 1])
 
     remaining = [
         gene
@@ -207,7 +207,7 @@ def mutate_route(
     left, right = sorted(rng.sample(range(1, n), 2))
     offspring = list(route)
     if operator == "inversion":
-        offspring[left : right + 1] = reversed(offspring[left : right + 1])
+        offspring[left: right + 1] = reversed(offspring[left: right + 1])
     else:
         offspring[left], offspring[right] = offspring[right], offspring[left]
     return tuple(offspring)

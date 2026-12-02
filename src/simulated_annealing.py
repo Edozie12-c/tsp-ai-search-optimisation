@@ -148,7 +148,7 @@ def propose_neighbor(
     i, j = sorted(rng.sample(range(1, n_cities), 2))
     neighbour = list(route)
     if neighbourhood == "2opt":
-        neighbour[i : j + 1] = reversed(neighbour[i : j + 1])
+        neighbour[i: j + 1] = reversed(neighbour[i: j + 1])
     else:
         neighbour[i], neighbour[j] = neighbour[j], neighbour[i]
     return tuple(neighbour)
